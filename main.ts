@@ -24,6 +24,12 @@ function validateJoke(text: string): void {
   if (text.trim().length === 0) {
     throw new Error("Joke must not be blank.");
   }
+  // The contest is strictly one line: an embedded newline (or
+  // carriage return) would make the entry span multiple lines,
+  // so reject it here rather than writing a multi-line file.
+  if (text.includes("\n") || text.includes("\r")) {
+    throw new Error("Joke must be a single line: it must not contain a newline.");
+  }
   if (text.length < MIN_LENGTH || text.length > MAX_LENGTH) {
     throw new Error(
       `Joke length ${text.length} is outside ${MIN_LENGTH}-${MAX_LENGTH} characters.`,
